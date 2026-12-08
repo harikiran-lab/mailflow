@@ -14,11 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          token: ${{ secrets.SPONSORS_TOKEN }}
+          token: ${{ github.token }}
 
       - name: Fetch sponsors and update README
         env:
-          SPONSORS_TOKEN: ${{ secrets.SPONSORS_TOKEN }}
+          SPONSORS_TOKEN: ${{ secrets.SPONSORS_TOKEN || github.token }}
         run: node .github/scripts/update-sponsors.mjs
 
       # The star chart is decorative — never let a transient API blip here fail the
